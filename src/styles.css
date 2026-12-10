@@ -1,0 +1,24 @@
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f1220;color:#eef0ff;line-height:1.45}
+header{display:flex;gap:12px;align-items:center;padding:16px;max-width:760px;margin:auto}
+header h1{margin:0;font-size:24px}header p{margin:0;color:#aab}
+.badge{margin-left:auto;background:#2a2f4d;padding:4px 10px;border-radius:999px;font-size:12px;white-space:nowrap}
+.card,.notice{max-width:760px;margin:12px auto;padding:16px;background:#171b31;border:1px solid #2a2f4d;border-radius:14px}
+.notice{border-color:#8a6d2f;background:#241e10;color:#f3e2b3}
+label{display:block;margin:10px 0;font-size:14px;color:#cdd2ff}
+input,textarea,select{width:100%;margin-top:4px;padding:11px;border-radius:9px;border:1px solid #39406b;background:#0f1220;color:#fff;font-size:16px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+button,.fileBtn{padding:11px 16px;border-radius:9px;border:1px solid #39406b;background:#22284a;color:#fff;cursor:pointer;font-size:15px}
+button.primary{background:#5b4bd6;border-color:#5b4bd6;font-weight:600}
+button.big{width:100%;padding:16px;font-size:18px;margin:12px 0}
+button.danger{background:#4a2222}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.row select{flex:1}.err{color:#ff9c9c;min-height:1em}.muted{color:#99a;font-size:13px}
+pre{white-space:pre-wrap;word-break:break-word;background:#0b0e1a;padding:10px;border-radius:9px;font-size:12px;max-height:160px;overflow:auto}
+.pill{padding:4px 12px;border-radius:999px;background:#234d2e;font-weight:700;font-size:13px}
+.pill[data-s=REMINDED],.pill[data-s=DUE_SOON]{background:#6b5518}.pill[data-s=GRACE]{background:#7a3a14}
+.pill[data-s=RELEASE_READY],.pill[data-s=RELEASED]{background:#6e1f3a}
+.statusLine{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.bar{height:10px;background:#0b0e1a;border-radius:99px;margin:12px 0;overflow:hidden}
+#barFill{height:100%;background:linear-gradient(90deg,#5b4bd6,#e0a458);transition:width .4s}
+.facts{padding-left:18px}.log{font-size:13px;color:#bbc}.released{background:#241423;padding:12px;border-radius:10px}
+footer{max-width:760px;margin:20px auto;padding:16px;color:#99a;font-size:13px}footer a{color:#b9b3ff}
+@media(max-width:560px){.grid3{grid-template-columns:1fr}}
