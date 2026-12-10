@@ -1,0 +1,1 @@
+{"name":"aftersignal-pi","version":"0.1.0","private":true,"description":"AfterSignal proof-of-life check-in & succession app for Pi Network (Pi Next Hackathon)","scripts":{"test":"node --test test/core.test.js","start":"node server.js"},"engines":{"node":">=18"}}

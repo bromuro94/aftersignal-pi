@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AfterSignal — Proof-of-life check-in for Pi</title>
+<meta name="description" content="Check in to prove you're well. If you go silent past your grace period and your guardians agree, your instructions reach your successor.">
+<link rel="icon" href="assets/logo.svg">
+<link rel="stylesheet" href="src/styles.css">
+<!-- Pi SDK: must be included on every page; Pi Browser does not inject it. -->
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+</head>
+<body>
+<header>
+  <img src="assets/logo.svg" alt="" width="40" height="40">
+  <div><h1>AfterSignal</h1><p>Proof-of-life check-in &amp; succession for Pioneers</p></div>
+  <span id="modeBadge" class="badge">demo</span>
+</header>
+
+<div class="notice" id="honesty">
+  <strong>What this does — and doesn't.</strong> AfterSignal releases your
+  <em>instructions</em> to your successor. It never holds your Pi and cannot move
+  funds from your wallet. Never put seed phrases in the sealed note.
+</div>
+
+<section class="card" id="piCard">
+  <h2>1 · Pi account</h2>
+  <p id="piStatus">Not authenticated. Open inside <b>Pi Browser</b> (or Pi Sandbox) after the app is registered in the Developer Portal.</p>
+  <div class="row">
+    <button id="btnAuth" class="primary">Authenticate with Pi</button>
+    <button id="btnDemo">Use demo identity</button>
+  </div>
+  <pre id="piLog" aria-live="polite"></pre>
+</section>
+
+<section class="card">
+  <h2>2 · Your plan</h2>
+  <form id="planForm">
+    <label>Your Pi username <input name="owner" required pattern="[A-Za-z0-9_]{3,30}" placeholder="your_username"></label>
+    <label>Successor Pi username <input name="successor" required pattern="[A-Za-z0-9_]{3,30}" placeholder="successor_username"></label>
+    <label>Guardians (comma-separated, 1–7) <input name="guardians" required placeholder="guard_one, guard_two, guard_three"></label>
+    <div class="grid3">
+      <label>Quorum <input name="quorum" type="number" min="1" max="7" value="2" required></label>
+      <label>Check in every (days) <input name="intervalDays" type="number" min="1" max="365" value="30" required></label>
+      <label>Grace (days) <input name="graceDays" type="number" min="1" max="180" value="14" required></label>
+    </div>
+    <label>Sealed instructions for successor (stored only on this device in this build)
+      <textarea name="sealedNote" rows="4" maxlength="4000" placeholder="Where documents are, who to contact, wishes… NO seed phrases, NO passwords."></textarea></label>
+    <button class="primary" type="submit">Create / replace plan</button>
+    <p class="err" id="planErr"></p>
+  </form>
+</section>
+
+<section class="card" id="dash" hidden>
+  <h2>3 · Dashboard</h2>
+  <div class="statusLine"><span id="statusPill" class="pill">—</span><span id="countdown"></span></div>
+  <div class="bar"><div id="barFill"></div></div>
+  <ul class="facts" id="facts"></ul>
+  <button id="btnCheckIn" class="primary big">✓ I'm here — check in</button>
+
+  <h3>Guardian dashboard</h3>
+  <p class="muted">Guardians may attest only after the deadline passes. Release needs grace ended <b>and</b> quorum <b>and</b> the successor claiming.</p>
+  <div class="row"><select id="guardianSelect"></select><button id="btnAttest">Attest: owner unreachable</button></div>
+  <div class="row"><button id="btnRelease">Successor: claim release</button></div>
+  <div id="releasedBox" class="released" hidden><h3>Released instructions</h3><pre id="releasedNote"></pre></div>
+
+  <h3>Check-in log <span class="muted">(hash-chained, tamper-evident — not a signature)</span></h3>
+  <ol id="logList" class="log"></ol>
+  <p class="muted" id="chainState"></p>
+
+  <h3>Demo clock</h3>
+  <p class="muted">For the demo video only: shift “now” forward to show REMINDED → GRACE → RELEASE_READY without waiting weeks. Real plans use real time.</p>
+  <div class="row">
+    <button data-shift="7">+7 days</button><button data-shift="30">+30 days</button>
+    <button data-shift="0">Reset clock</button><span id="clockLabel" class="muted"></span>
+  </div>
+  <div class="row">
+    <button id="btnExport">Export plan JSON</button>
+    <label class="fileBtn">Import <input type="file" id="fileImport" accept="application/json" hidden></label>
+    <button id="btnWipe" class="danger">Delete local plan</button>
+  </div>
+</section>
+
+<section class="card">
+  <h2>4 · Premium (Pi payment)</h2>
+  <p class="muted">Optional 1&nbsp;Pi “Guardian Plus” (extra reminders). Real flow: <code>Pi.createPayment</code> → backend approve → user signs → backend complete. In Sandbox no real Pi moves; without a registered app + Server API Key this will fail honestly, not fake-succeed.</p>
+  <button id="btnPay" class="primary">Pay 1 Pi (sandbox by default)</button>
+  <p class="err" id="payErr"></p>
+</section>
+
+<footer>
+  <a href="privacy.html">Privacy policy</a> · Built by Ivan Ghisleni (Italy, solo) for Pi Next Hackathon ·
+  Automation layer: Reactive Network (see docs) · Not affiliated with Pi Network; no Pi trademarks used.
+</footer>
+
+<script src="src/core.js"></script>
+<script src="src/pi.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
